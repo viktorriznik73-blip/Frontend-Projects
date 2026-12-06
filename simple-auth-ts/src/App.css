@@ -19,7 +19,7 @@ body {
   border: 1px solid #d1d5db;
   border-radius: 6px;
   cursor: pointer;
-  margin: 15px;
+  margin: 8px;
   transition: all 0.2s ease;
   transform: translateX(13px);
   color: #000000;
@@ -73,6 +73,36 @@ body {
   background: rgb(87, 88, 89);
   color: rgb(255, 255, 255);
 }
+.input2 {
+   padding: 10px 10px;
+  width: 70%;
+  margin: 10px;
+  font-size: 15px;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: rgb(87, 88, 89);
+  color: rgb(255, 255, 255);
+}
+.button4 {
+  background-color: aliceblue;
+  margin: 2px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  transform: translateX(13px);
+  color: #000000;
+}
+.button3:hover {
+    transition: all 0.3s ease;
+  background: #000000;
+  color: aliceblue;
+}
 .input1:focus {
     border-color: #e6e3e6;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.756);
@@ -80,4 +110,9 @@ body {
 .p2 {
     color: aliceblue;
     margin: 5px;
+}
+.p4 {
+  color: aliceblue;
+  margin-left: 3px;
+  text-align: center;
 }

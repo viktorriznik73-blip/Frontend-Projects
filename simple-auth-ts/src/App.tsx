@@ -143,11 +143,11 @@ export function App() {
             </div>
           )}
           <form onSubmit={handleChangePassword}>
-            <input type="password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} placeholder='currentPassword'/>
-            <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)}  placeholder='newPassword'/>
-            <button type="submit">Change password</button>
+            <input className='input2' type="password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} placeholder='currentPassword'/>
+            <input className='input2' type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)}  placeholder='newPassword'/>
+            <button className='button4' type="submit">Change password</button>
             <div>
-              <p>{passwordStatus}</p>
+              <p className='p4'>{passwordStatus}</p>
             </div>
           </form>
           <button type="button" onClick={handleLogout} className='button1'>
