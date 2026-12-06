@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './App.css'
 interface AuthResponse {
   token?: string;
@@ -27,8 +27,9 @@ export function App() {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'));
   const [profile, setProfile] = useState<UserPayload | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>('');
-
-
+  const [currentPassword, setCurrentPassword] = useState<string>('');
+  const [newPassword, setNewPassword] = useState<string>('');
+  const [passwordStatus, setPasswordStatus] = useState<string>('');
  useEffect(() => {
     if (!token) {
       setProfile(null);
@@ -94,7 +95,31 @@ export function App() {
       setStatusMessage('Network error. Check whether the server is running on port 3000.');
     }
   };
-
+ const handleChangePassword = async (e: React.FormEvent<HTMLFormElement>) => {
+     e.preventDefault()
+     setPasswordStatus('')
+     try { 
+      const response = await fetch(`${API_URL}/api/change-password`, {
+         method: 'PATCH',
+         body: JSON.stringify({ currentPassword, newPassword }),
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+      const data = await response.json()
+      if (!response.ok) {
+        setPasswordStatus(data.message || 'Failed to change password');
+        return
+      } 
+        setPasswordStatus(data.message || 'Password updated')
+        setCurrentPassword('')
+        setNewPassword('')
+     } catch {
+    setPasswordStatus('Failed to connect to the server')
+      }
+    }
   const handleLogout = () => {
     localStorage.removeItem('token');
     setToken(null);
@@ -117,6 +142,14 @@ export function App() {
               <p className='p3'>ID: {profile.userId}</p>
             </div>
           )}
+          <form onSubmit={handleChangePassword}>
+            <input type="password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} placeholder='currentPassword'/>
+            <input type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)}  placeholder='newPassword'/>
+            <button type="submit">Change password</button>
+            <div>
+              <p>{passwordStatus}</p>
+            </div>
+          </form>
           <button type="button" onClick={handleLogout} className='button1'>
             Logout
           </button>
